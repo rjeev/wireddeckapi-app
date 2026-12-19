@@ -1,0 +1,854 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>WiredDeckAPI — Offline-First, 100% Git-Native API Studio</title>
+    <meta
+      name="description"
+      content="WiredDeckAPI is an offline-first, 100% Git-native API Studio for macOS, Windows, and Linux. Store collections, environments, scripts, and RBAC in plain-text YAML inside one Git repo."
+    />
+    <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-bar">
+        <a href="#top" class="brand">
+          <img src="./assets/logo.svg" alt="WiredDeckAPI logo" width="32" height="32" />
+          <span>WiredDeckAPI</span>
+          <span class="brand-tag" id="header-version">v0.1.0</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#download">Download</a>
+          <a href="#features">Capabilities</a>
+          <a href="#guide">User Guide</a>
+          <a href="#cli">CI/CD CLI</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a
+            class="btn btn-ghost btn-sm"
+            href="https://github.com/rjeev/wireddeckapi-app/releases"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Releases
+          </a>
+          <a class="btn btn-primary btn-sm" href="#download">Get Installer</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-center">
+            <div class="pill-badge">
+              <span class="pill-dot" aria-hidden="true"></span>
+              <span>Offline-First · 100% Git-Native · Tauri v2 + Rust</span>
+            </div>
+            <h1>
+              API Studio Built Around <span class="accent">One Git Repository</span>
+            </h1>
+            <p class="hero-sub">
+              Every project, request, environment, QuickJS script, and RBAC policy lives as deterministic plain-text YAML in your own Git repo. No proprietary cloud sync, no vendor lock-in.
+            </p>
+
+            <div class="hero-cta-row">
+              <a id="hero-primary-dl" class="btn btn-primary" href="#download">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span id="hero-primary-label">Download for macOS, Windows &amp; Linux</span>
+              </a>
+              <a class="btn btn-secondary" href="#guide">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                  <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+                <span>Read Step-by-Step Guide</span>
+              </a>
+            </div>
+            <div class="release-meta-line" id="release-status-line">
+              Checking latest release on <strong>rjeev/wireddeckapi-app</strong>…
+            </div>
+          </div>
+
+          <!-- Interactive App Showcase -->
+          <div class="showcase-shell">
+            <div class="showcase-topbar">
+              <div class="traffic-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="showcase-tabs" role="tablist" aria-label="Application screens">
+                <button
+                  type="button"
+                  role="tab"
+                  class="showcase-tab is-active"
+                  aria-selected="true"
+                  data-shot="./assets/screenshots/workbench.png"
+                  data-caption="Request Workbench & Response Inspector — Smart cURL paste, variable resolution, timing waterfall, and live test results."
+                >
+                  Workbench
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="showcase-tab"
+                  aria-selected="false"
+                  data-shot="./assets/screenshots/git-diff.png"
+                  data-caption="Source Control & YAML Diff — Side-by-side CodeMirror diff, built-in Secret Leak Scanner, branch switcher, and Pull Requests."
+                >
+                  Git &amp; Diff
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="showcase-tab"
+                  aria-selected="false"
+                  data-shot="./assets/screenshots/environments.png"
+                  data-caption="Environments & Secrets — Non-secret values commit to YAML while Secret variables stay safely in your OS Keychain."
+                >
+                  Environments
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="showcase-tab"
+                  aria-selected="false"
+                  data-shot="./assets/screenshots/rbac.png"
+                  data-caption="Users, Members & RBAC — Link GitHub/GitLab/Gitea identities and auto-sync .github/CODEOWNERS."
+                >
+                  Team RBAC
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="showcase-tab"
+                  aria-selected="false"
+                  data-shot="./assets/screenshots/runner.png"
+                  data-caption="Collection Runner — Execute sequential requests with pre/post QuickJS scripts and declarative YAML assertions."
+                >
+                  Runner
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  class="showcase-tab"
+                  aria-selected="false"
+                  data-shot="./assets/screenshots/import-export.png"
+                  data-caption="Bidirectional Import & Export — Postman v2.1, Apidog, Bruno, OpenAPI 3.0/3.1, Insomnia, HAR, and cURL."
+                >
+                  Import / Export
+                </button>
+              </div>
+            </div>
+
+            <div class="showcase-viewport" id="showcase-viewport" title="Click to zoom screenshot">
+              <img
+                id="showcase-image"
+                src="./assets/screenshots/workbench.png"
+                alt="WiredDeckAPI desktop workbench showing API tree, POST request composer, and JSON 201 Created response"
+                width="1440"
+                height="900"
+              />
+            </div>
+            <div class="showcase-caption">
+              <span id="showcase-caption-text">
+                Request Workbench &amp; Response Inspector — Smart cURL paste, variable resolution, timing waterfall, and live test results.
+              </span>
+              <span class="mono">Click image to zoom</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Section -->
+      <section class="section" id="download">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Installers</span>
+            <h2>Download WiredDeckAPI for Desktop &amp; CLI</h2>
+            <p>
+              Native Tauri v2 desktop installers built cleanly for macOS, Windows, and Linux — plus the standalone <code class="mono">wireddeckapi</code> binary for CI/CD.
+            </p>
+          </div>
+
+          <div class="download-grid">
+            <!-- macOS -->
+            <article class="os-card" id="card-macos" data-os="macos">
+              <div class="os-card-head">
+                <div class="os-title-wrap">
+                  <div class="os-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>macOS</h3>
+                    <div class="os-sub">macOS 12+ (Universal / Native)</div>
+                  </div>
+                </div>
+                <span class="os-badge" hidden>Detected</span>
+              </div>
+
+              <div class="dl-list">
+                <a
+                  class="dl-item"
+                  data-asset-match="aarch64.*\.dmg|arm64.*\.dmg"
+                  href="https://github.com/rjeev/wireddeckapi-app/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="dl-item-label">
+                    <span class="dl-item-title">Apple Silicon (M1–M4)</span>
+                    <span class="dl-item-meta" data-asset-meta>aarch64 · .dmg disk image</span>
+                  </span>
+                  <span class="dl-item-ext">.dmg</span>
+                </a>
+
+                <a
+                  class="dl-item"
+                  data-asset-match="x64.*\.dmg|x86_64.*\.dmg"
+                  href="https://github.com/rjeev/wireddeckapi-app/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="dl-item-label">
+                    <span class="dl-item-title">Intel Mac</span>
+                    <span class="dl-item-meta" data-asset-meta>x86_64 · .dmg disk image</span>
+                  </span>
+                  <span class="dl-item-ext">.dmg</span>
+                </a>
+              </div>
+
+              <p class="os-note">
+                Drag <strong>WiredDeckAPI.app</strong> into Applications. If Gatekeeper flags an unsigned build, run <code>xattr -cr /Applications/WiredDeckAPI.app</code> or Right-click → Open.
+              </p>
+            </article>
+
+            <!-- Windows -->
+            <article class="os-card" id="card-windows" data-os="windows">
+              <div class="os-card-head">
+                <div class="os-title-wrap">
+                  <div class="os-icon" aria-hidden="true">
+                    <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M3 5.5L10.5 4.4V11.5H3V5.5ZM11.5 4.25L21 2.85V11.5H11.5V4.25ZM3 12.5H10.5V19.6L3 18.5V12.5ZM11.5 12.5H21V21.15L11.5 19.75V12.5Z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Windows</h3>
+                    <div class="os-sub">Windows 10 / 11 (x64)</div>
+                  </div>
+                </div>
+                <span class="os-badge" hidden>Detected</span>
+              </div>
+
+              <div class="dl-list">
+                <a
+                  class="dl-item"
+                  data-asset-match="setup\.exe|\.exe$"
+                  href="https://github.com/rjeev/wireddeckapi-app/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="dl-item-label">
+                    <span class="dl-item-title">NSIS Installer (Recommended)</span>
+                    <span class="dl-item-meta" data-asset-meta>x64 · WebView2 bundled</span>
+                  </span>
+                  <span class="dl-item-ext">.exe</span>
+                </a>
+
+                <a
+                  class="dl-item"
+                  data-asset-match="\.msi$"
+                  href="https://github.com/rjeev/wireddeckapi-app/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="dl-item-label">
+                    <span class="dl-item-title">Windows Installer Package</span>
+                    <span class="dl-item-meta" data-asset-meta>x64 · Enterprise / MSI</span>
+                  </span>
+                  <span class="dl-item-ext">.msi</span>
+                </a>
+              </div>
+
+              <p class="os-note">
+                Uses Microsoft Edge WebView2 (pre-installed on Windows 11). If SmartScreen prompts on an unsigned binary, choose <strong>More info → Run anyway</strong>.
+              </p>
+            </article>
+
+            <!-- Linux -->
+            <article class="os-card" id="card-linux" data-os="linux">
+              <div class="os-card-head">
+                <div class="os-title-wrap">
+                  <div class="os-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="4 17 10 11 4 5" />
+                      <line x1="12" y1="19" x2="20" y2="19" />
+                    </svg>
+                  </div>
+                  <div>
+                    <h3>Linux</h3>
+                    <div class="os-sub">x86_64 · Ubuntu, Debian, Fedora, Arch</div>
+                  </div>
+                </div>
+                <span class="os-badge" hidden>Detected</span>
+              </div>
+
+              <div class="dl-list">
+                <a
+                  class="dl-item"
+                  data-asset-match="\.AppImage$"
+                  href="https://github.com/rjeev/wireddeckapi-app/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="dl-item-label">
+                    <span class="dl-item-title">Portable AppImage</span>
+                    <span class="dl-item-meta" data-asset-meta>x86_64 · Any distro</span>
+                  </span>
+                  <span class="dl-item-ext">.AppImage</span>
+                </a>
+
+                <a
+                  class="dl-item"
+                  data-asset-match="\.deb$"
+                  href="https://github.com/rjeev/wireddeckapi-app/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="dl-item-label">
+                    <span class="dl-item-title">Debian / Ubuntu Package</span>
+                    <span class="dl-item-meta" data-asset-meta>amd64 · apt / dpkg</span>
+                  </span>
+                  <span class="dl-item-ext">.deb</span>
+                </a>
+
+                <a
+                  class="dl-item"
+                  data-asset-match="\.rpm$"
+                  href="https://github.com/rjeev/wireddeckapi-app/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span class="dl-item-label">
+                    <span class="dl-item-title">Fedora / RHEL Package</span>
+                    <span class="dl-item-meta" data-asset-meta>x86_64 · dnf / rpm</span>
+                  </span>
+                  <span class="dl-item-ext">.rpm</span>
+                </a>
+              </div>
+
+              <p class="os-note">
+                For AppImage, make executable first: <code>chmod +x WiredDeckAPI*.AppImage</code>. Debian/Ubuntu packages install desktop shortcuts automatically.
+              </p>
+            </article>
+          </div>
+
+          <div class="cli-download-strip">
+            <div>
+              <strong class="mono">Headless CI/CD CLI (<code>wireddeckapi</code>)</strong>
+              <div class="os-sub">
+                Same Rust HTTP &amp; QuickJS engine for GitHub Actions, GitLab CI, and JUnit XML reporting.
+              </div>
+            </div>
+            <div class="cli-download-links">
+              <a
+                class="btn btn-ghost btn-sm"
+                data-asset-match="wireddeckapi-.*apple-darwin"
+                href="https://github.com/rjeev/wireddeckapi-app/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CLI macOS (.tar.gz)
+              </a>
+              <a
+                class="btn btn-ghost btn-sm"
+                data-asset-match="wireddeckapi-.*windows"
+                href="https://github.com/rjeev/wireddeckapi-app/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CLI Windows (.zip)
+              </a>
+              <a
+                class="btn btn-ghost btn-sm"
+                data-asset-match="wireddeckapi-.*linux"
+                href="https://github.com/rjeev/wireddeckapi-app/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CLI Linux (.tar.gz)
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Capabilities -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Architecture</span>
+            <h2>Built for Developers &amp; Git Workflows</h2>
+            <p>
+              Combines plain-text Git versioning, postman-style scripting, bidirectional collection interop, and repository-backed RBAC without running a server.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="6" y1="3" x2="6" y2="15" />
+                  <circle cx="18" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <path d="M18 9a9 9 0 0 1-9 9" />
+                </svg>
+              </div>
+              <h3>Single Dedicated Git Repo</h3>
+              <p>
+                Every project, folder, <code>*.request.yaml</code>, environment, and test suite is saved as deterministic YAML. Clone the repo on a new machine and everything is restored.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h3>Zero-Server Git RBAC</h3>
+              <p>
+                Link GitHub, GitLab, or Gitea/Forgejo tokens in your OS Keychain. Manage workspace roles in <code>rbac/users.yaml</code> and auto-sync <code>.github/CODEOWNERS</code>.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </div>
+              <h3>QuickJS (bru.* &amp; pm.*)</h3>
+              <p>
+                Embedded QuickJS sandbox supports both Bruno <code>bru.*</code> and Postman <code>pm.*</code> / <code>test()</code> / <code>expect()</code> scripts alongside declarative YAML assertions.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 3v18" />
+                  <path d="m10 8 7-5 5 5" />
+                  <path d="M7 21V3" />
+                  <path d="m2 16 5 5 5-5" />
+                </svg>
+              </div>
+              <h3>7-Format Import &amp; Export</h3>
+              <p>
+                Auto-detecting import and secret-redacted export for Postman v2.1, Apidog, Bruno (<code>.bru</code>), OpenAPI 3.0/3.1, Insomnia v4, HAR, and cURL.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <h3>Keychain &amp; Leak Scanner</h3>
+              <p>
+                Secret variables live in your OS Keychain / <code>age</code> vault and are stripped from YAML. A pre-commit leak scanner flags API tokens or private keys before committing.
+              </p>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+              </div>
+              <h3>Rust HTTP + CI Runner</h3>
+              <p>
+                Powered by <code>reqwest</code>/<code>rustls</code> with TTFB/Download timing waterfall, Bearer/Basic/API Key/AWS SigV4/OAuth2 auth, and JUnit XML output via CLI.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Step-by-Step User Guide -->
+      <section class="section" id="guide">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">User Guide</span>
+            <h2>From First Launch to Team PRs</h2>
+            <p>
+              Follow this walkthrough to initialize your Git API hub, test endpoints, manage secrets safely, and collaborate through Pull Requests. Click any screenshot to inspect full-size.
+            </p>
+          </div>
+
+          <div class="guide-list">
+            <!-- Step 1 -->
+            <article class="guide-step">
+              <div class="guide-copy">
+                <span class="step-num">STEP 01 · WORKSPACE &amp; REQUESTS</span>
+                <h3>Create Projects, Folders &amp; Smart cURL Requests</h3>
+                <p>
+                  On first launch, WiredDeckAPI initializes a Git-backed workspace at <code>~/wireddeck-api-hub</code> (or click the top workspace pill to open any cloned repo).
+                </p>
+                <ul class="guide-bullets">
+                  <li>Switch projects or click <code>+</code> in the sidebar to create <code>projects/&lt;slug&gt;/project.yaml</code>.</li>
+                  <li>Paste any <code>curl ...</code> command directly into the URL bar to auto-parse method, headers, auth, and body.</li>
+                  <li>Press <code>⌘S</code> / <code>Ctrl+S</code> to write deterministic YAML, and <code>⌘↵</code> / <code>Ctrl+Enter</code> to send.</li>
+                </ul>
+              </div>
+              <div class="guide-media">
+                <button
+                  type="button"
+                  class="guide-shot-btn"
+                  data-zoom-src="./assets/screenshots/workbench.png"
+                  data-zoom-title="Step 01 — Request Workbench & Response Inspector"
+                >
+                  <img
+                    src="./assets/screenshots/workbench.png"
+                    alt="Request Workbench with folder tree, POST request composer, and 201 Created JSON response"
+                    loading="lazy"
+                  />
+                  <span class="guide-shot-bar">
+                    <span>Workbench · Params, Headers, Auth, Scripts &amp; Timing</span>
+                    <span>Zoom ↗</span>
+                  </span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Step 2 -->
+            <article class="guide-step is-reversed">
+              <div class="guide-copy">
+                <span class="step-num">STEP 02 · ENVIRONMENTS &amp; SECRETS</span>
+                <h3>Manage Variables &amp; OS Keychain Secrets</h3>
+                <p>
+                  Open <strong>Environments &amp; Secrets</strong> from the left Activity Rail to configure <code>Local</code>, <code>Staging</code>, or <code>Production</code> variables and reference them with <code>{{variableName}}</code>.
+                </p>
+                <ul class="guide-bullets">
+                  <li>Built-in dynamic generators work anywhere: <code>{{$uuid}}</code>, <code>{{$timestamp}}</code>, <code>{{$randomEmail}}</code>, <code>{{$randomInt}}</code>.</li>
+                  <li>Mark tokens or passwords as <strong>Secret</strong> — values are stored in your OS Keychain and never committed in plaintext YAML.</li>
+                </ul>
+              </div>
+              <div class="guide-media">
+                <button
+                  type="button"
+                  class="guide-shot-btn"
+                  data-zoom-src="./assets/screenshots/environments.png"
+                  data-zoom-title="Step 02 — Environments & OS Keychain Secrets"
+                >
+                  <img
+                    src="./assets/screenshots/environments.png"
+                    alt="Environments panel showing Staging variables with masked secret tokens"
+                    loading="lazy"
+                  />
+                  <span class="guide-shot-bar">
+                    <span>Environments · Masked secrets stay in OS Keychain</span>
+                    <span>Zoom ↗</span>
+                  </span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Step 3 -->
+            <article class="guide-step">
+              <div class="guide-copy">
+                <span class="step-num">STEP 03 · SOURCE CONTROL &amp; DIFF</span>
+                <h3>Inspect Side-by-Side YAML Diffs &amp; Open PRs</h3>
+                <p>
+                  Click <strong>Source Control (Git)</strong> in the Activity Rail to review every changed YAML file with a live diff badge before committing.
+                </p>
+                <ul class="guide-bullets">
+                  <li>Select any modified file to view its side-by-side CodeMirror YAML diff.</li>
+                  <li>The built-in <strong>Secret Leak Scanner</strong> checks tracked files for AWS, GitHub, Stripe, OpenAI, or private keys before commit.</li>
+                  <li>Create branches, stage/commit/push, or click <strong>Open Pull Request</strong> directly when working against protected branches.</li>
+                </ul>
+              </div>
+              <div class="guide-media">
+                <button
+                  type="button"
+                  class="guide-shot-btn"
+                  data-zoom-src="./assets/screenshots/git-diff.png"
+                  data-zoom-title="Step 03 — Git Source Control & Side-by-Side YAML Diff"
+                >
+                  <img
+                    src="./assets/screenshots/git-diff.png"
+                    alt="Git Source Control panel showing staged changes, commit audit log, and side-by-side YAML diff"
+                    loading="lazy"
+                  />
+                  <span class="guide-shot-bar">
+                    <span>Source Control · Side-by-side YAML diff &amp; audit log</span>
+                    <span>Zoom ↗</span>
+                  </span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Step 4 -->
+            <article class="guide-step is-reversed">
+              <div class="guide-copy">
+                <span class="step-num">STEP 04 · TEAM RBAC &amp; CODEOWNERS</span>
+                <h3>Enforce Roles Without Any Backend Server</h3>
+                <p>
+                  Connect your GitHub, GitLab, or Gitea/Forgejo token in <strong>Users, Members &amp; RBAC</strong> to map workspace handles and project permissions right in Git.
+                </p>
+                <ul class="guide-bullets">
+                  <li>Assign workspace roles (<code>admin</code>, <code>maintainer</code>, <code>editor</code>, <code>tester</code>, <code>viewer</code>) in <code>rbac/users.yaml</code>.</li>
+                  <li>Updating project members in <code>projects/&lt;slug&gt;/project.yaml</code> automatically regenerates <code>.github/CODEOWNERS</code>.</li>
+                </ul>
+              </div>
+              <div class="guide-media">
+                <button
+                  type="button"
+                  class="guide-shot-btn"
+                  data-zoom-src="./assets/screenshots/rbac.png"
+                  data-zoom-title="Step 04 — Users, Project Members & Git-Native RBAC"
+                >
+                  <img
+                    src="./assets/screenshots/rbac.png"
+                    alt="Users, Project Members and Git-Native RBAC screen showing Git provider identity and role bindings"
+                    loading="lazy"
+                  />
+                  <span class="guide-shot-bar">
+                    <span>RBAC · Workspace users, project roles &amp; CODEOWNERS</span>
+                    <span>Zoom ↗</span>
+                  </span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Step 5 -->
+            <article class="guide-step">
+              <div class="guide-copy">
+                <span class="step-num">STEP 05 · ASSERTIONS &amp; COLLECTION RUNNER</span>
+                <h3>Run Entire Projects with Scripts &amp; Assertions</h3>
+                <p>
+                  Combine declarative assertions (<code>res.status eq 201</code>, <code>res.responseTime lt 400</code>) with QuickJS pre/post scripts using either <code>bru.*</code> or <code>pm.*</code> syntax.
+                </p>
+                <ul class="guide-bullets">
+                  <li>Open <strong>Collection Runner</strong> to run all endpoints sequentially against your selected environment.</li>
+                  <li>Configure inter-request delays or <strong>Stop on failure</strong> and review per-endpoint pass/fail metrics.</li>
+                </ul>
+              </div>
+              <div class="guide-media">
+                <button
+                  type="button"
+                  class="guide-shot-btn"
+                  data-zoom-src="./assets/screenshots/runner.png"
+                  data-zoom-title="Step 05 — Collection Runner & Test Results"
+                >
+                  <img
+                    src="./assets/screenshots/runner.png"
+                    alt="Collection Runner displaying 4 of 4 requests passed and 8 of 8 test assertions passing"
+                    loading="lazy"
+                  />
+                  <span class="guide-shot-bar">
+                    <span>Collection Runner · Sequential execution &amp; test badges</span>
+                    <span>Zoom ↗</span>
+                  </span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Step 6 -->
+            <article class="guide-step is-reversed">
+              <div class="guide-copy">
+                <span class="step-num">STEP 06 · INTEROPERABILITY</span>
+                <h3>Import &amp; Export Across 7 API Formats</h3>
+                <p>
+                  Migrate from existing tools in seconds or share OpenAPI specs externally without exposing secrets.
+                </p>
+                <ul class="guide-bullets">
+                  <li>Drop files or paste raw JSON/YAML/<code>.bru</code>/cURL to auto-detect <strong>Postman v2.1</strong>, <strong>Apidog</strong>, <strong>Bruno</strong>, <strong>OpenAPI 3.0/3.1</strong>, <strong>Insomnia v4</strong>, or <strong>HAR</strong>.</li>
+                  <li>Export to Postman, Apidog OpenAPI (<code>x-apidog-*</code>), or OpenAPI 3.1 YAML with <strong>Redact secret headers/tokens</strong> enabled.</li>
+                </ul>
+              </div>
+              <div class="guide-media">
+                <button
+                  type="button"
+                  class="guide-shot-btn"
+                  data-zoom-src="./assets/screenshots/import-export.png"
+                  data-zoom-title="Step 06 — Bidirectional Import & Secret-Redacted Export"
+                >
+                  <img
+                    src="./assets/screenshots/import-export.png"
+                    alt="Import and Export modal showing Postman Collection v2.1 export with secret redaction enabled"
+                    loading="lazy"
+                  />
+                  <span class="guide-shot-bar">
+                    <span>Import / Export · Auto-detection &amp; secret redaction</span>
+                    <span>Zoom ↗</span>
+                  </span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Shortcuts & Workspace Tree -->
+          <div class="ref-grid">
+            <div class="panel-box">
+              <h3>Keyboard Shortcuts</h3>
+              <table class="shortcut-table">
+                <tbody>
+                  <tr>
+                    <td><span class="kbd">⌘K</span> / <span class="kbd">Ctrl+K</span></td>
+                    <td>Open Command Palette</td>
+                  </tr>
+                  <tr>
+                    <td><span class="kbd">⌘↵</span> / <span class="kbd">Ctrl+Enter</span></td>
+                    <td>Send active request</td>
+                  </tr>
+                  <tr>
+                    <td><span class="kbd">⌘S</span> / <span class="kbd">Ctrl+S</span></td>
+                    <td>Save active request YAML to Git</td>
+                  </tr>
+                  <tr>
+                    <td><span class="kbd">⌘B</span> / <span class="kbd">Ctrl+B</span></td>
+                    <td>Toggle collection sidebar</td>
+                  </tr>
+                  <tr>
+                    <td><span class="kbd">⌘\</span> / <span class="kbd">Ctrl+\</span></td>
+                    <td>Toggle horizontal / vertical split layout</td>
+                  </tr>
+                  <tr>
+                    <td><span class="kbd">⌘W</span> / <span class="kbd">Ctrl+W</span></td>
+                    <td>Close active request tab</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="panel-box">
+              <h3>Git Workspace Structure</h3>
+              <pre class="code-block"><code>wireddeck-api-hub/
+├── .gitignore                 # Ignores .secrets.local.yaml
+├── .github/CODEOWNERS         # Synced from rbac &amp; project.yaml
+├── workspace.yaml             # Workspace manifest &amp; Git provider
+├── rbac/
+│   ├── roles.yaml             # Role permissions &amp; branch rules
+│   └── users.yaml             # Team handles &amp; workspace roles
+└── projects/
+    └── payments-api/
+        ├── project.yaml       # Members, env access &amp; owners
+        ├── collection.yaml    # Shared headers, auth &amp; vars
+        ├── environments/      # local.yaml, staging.yaml
+        └── requests/          # Folders &amp; *.request.yaml</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Headless CLI Section -->
+      <section class="section" id="cli">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-kicker">Automation</span>
+            <h2>Headless CLI for GitHub Actions &amp; CI/CD</h2>
+            <p>
+              The <code>wireddeckapi</code> binary shares the exact same Rust HTTP, QuickJS, and interop engine as the desktop studio.
+            </p>
+          </div>
+
+          <div class="cli-grid">
+            <div class="cli-card">
+              <div class="cli-card-head">
+                <h3>1. Initialize a Git API Hub</h3>
+                <button type="button" class="copy-btn" data-copy="wireddeckapi init ./my-api-hub --name &quot;Acme API Hub&quot; --owner &quot;@admin&quot;">Copy</button>
+              </div>
+              <pre class="code-block"><code>wireddeckapi init ./my-api-hub \
+  --name "Acme API Hub" \
+  --owner "@admin"</code></pre>
+            </div>
+
+            <div class="cli-card">
+              <div class="cli-card-head">
+                <h3>2. Run Suite &amp; Emit JUnit XML in CI</h3>
+                <button type="button" class="copy-btn" data-copy="wireddeckapi run ./my-api-hub --project payments-api --env Staging --reporter junit --out report.xml">Copy</button>
+              </div>
+              <pre class="code-block"><code>wireddeckapi run ./my-api-hub \
+  --project payments-api \
+  --env Staging \
+  --reporter junit --out report.xml</code></pre>
+            </div>
+
+            <div class="cli-card">
+              <div class="cli-card-head">
+                <h3>3. Import Postman / Apidog / OpenAPI</h3>
+                <button type="button" class="copy-btn" data-copy="wireddeckapi import ./postman_collection.json --workspace ./my-api-hub --project billing-api">Copy</button>
+              </div>
+              <pre class="code-block"><code>wireddeckapi import ./postman_collection.json \
+  --workspace ./my-api-hub \
+  --project billing-api</code></pre>
+            </div>
+
+            <div class="cli-card">
+              <div class="cli-card-head">
+                <h3>4. Export with Secret Redaction</h3>
+                <button type="button" class="copy-btn" data-copy="wireddeckapi export --workspace ./my-api-hub --project billing-api --format apidog --out ./apidog.json">Copy</button>
+              </div>
+              <pre class="code-block"><code>wireddeckapi export \
+  --workspace ./my-api-hub \
+  --project billing-api \
+  --format apidog --out ./apidog.json</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-row">
+        <div>
+          <strong class="mono" style="color: var(--text-primary)">WiredDeckAPI</strong> · MIT License
+        </div>
+        <div class="footer-links">
+          <a href="#download">Downloads</a>
+          <a href="#guide">User Guide</a>
+          <a href="https://github.com/rjeev/wireddeckapi-app/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+          <a href="https://github.com/rjeev/wireddeckapi-app/issues" target="_blank" rel="noopener noreferrer">Report an Issue</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Screenshot Zoom Lightbox -->
+    <div
+      class="lightbox"
+      id="lightbox"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="lightbox-title"
+    >
+      <div class="lightbox-inner">
+        <div class="lightbox-bar">
+          <span id="lightbox-title">Screenshot Preview</span>
+          <button type="button" class="btn btn-ghost btn-sm" id="lightbox-close">Close (Esc)</button>
+        </div>
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+    </div>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1A2234" />
+      <stop offset="55%" stop-color="#101521" />
+      <stop offset="100%" stop-color="#090C12" />
+    </linearGradient>
+    <linearGradient id="wireGrad" x1="15%" y1="80%" x2="88%" y2="20%">
+      <stop offset="0%" stop-color="#22C55E" />
+      <stop offset="55%" stop-color="#34D399" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.22" />
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Squircle Base -->
+  <rect x="48" y="48" width="928" height="928" rx="210" fill="url(#bgGrad)" />
+  <rect x="48" y="48" width="928" height="928" rx="210" fill="url(#glow)" />
+  <rect x="56" y="56" width="912" height="912" rx="202" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="10" />
+
+  <!-- Subtle Stacked Deck Planes (Bottom) -->
+  <path d="M244 712 L512 804 L780 712" fill="none" stroke="rgba(148,163,184,0.22)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M294 784 L512 858 L730 784" fill="none" stroke="rgba(148,163,184,0.13)" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" />
+
+  <!-- Precision W-Circuit + Git Branch Trace -->
+  <path
+    d="M228 310 L356 606 L512 372 L668 606 L796 310"
+    fill="none"
+    stroke="url(#wireGrad)"
+    stroke-width="64"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Branch Spur from Center Apex to Endpoint Node -->
+  <path
+    d="M512 372 L512 224"
+    fill="none"
+    stroke="#38BDF8"
+    stroke-width="52"
+    stroke-linecap="round"
+  />
+
+  <!-- Terminal Nodes -->
+  <circle cx="228" cy="310" r="46" fill="#0B0E14" stroke="#22C55E" stroke-width="28" />
+  <circle cx="512" cy="212" r="44" fill="#0B0E14" stroke="#38BDF8" stroke-width="26" />
+  <circle cx="796" cy="310" r="46" fill="#38BDF8" />
+  <circle cx="796" cy="310" r="18" fill="#0B0E14" />
+</svg>
