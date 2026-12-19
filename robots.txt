@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://rjeev.github.io/wireddeckapi-app/sitemap.xml

@@ -3,12 +3,59 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>WiredDeckAPI — Offline-First, 100% Git-Native API Studio</title>
+    <title>WiredDeckAPI — Offline-First, 100% Git-Native API Client &amp; Studio</title>
     <meta
       name="description"
-      content="WiredDeckAPI is an offline-first, 100% Git-native API Studio for macOS, Windows, and Linux. Store collections, environments, scripts, and RBAC in plain-text YAML inside one Git repo."
+      content="WiredDeckAPI is an offline-first, 100% Git-native API client and studio for macOS, Windows, and Linux. Store collections, environments, QuickJS scripts, and RBAC in plain-text YAML inside one Git repo — with Postman, Apidog, Bruno, and OpenAPI import/export."
     />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#0b0f19" />
+    <link rel="canonical" href="https://rjeev.github.io/wireddeckapi-app/" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="WiredDeckAPI" />
+    <meta property="og:title" content="WiredDeckAPI — Offline-First, 100% Git-Native API Client &amp; Studio" />
+    <meta
+      property="og:description"
+      content="Store API collections, environments, QuickJS scripts, and RBAC in plain-text YAML inside one Git repository. Native installers for macOS, Windows, and Linux."
+    />
+    <meta property="og:url" content="https://rjeev.github.io/wireddeckapi-app/" />
+    <meta property="og:image" content="https://rjeev.github.io/wireddeckapi-app/assets/screenshots/workbench.png" />
+    <meta property="og:image:width" content="2880" />
+    <meta property="og:image:height" content="1800" />
+    <meta property="og:image:alt" content="WiredDeckAPI desktop studio showing request workbench, folder tree, and JSON response inspector" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="WiredDeckAPI — Offline-First, 100% Git-Native API Client &amp; Studio" />
+    <meta
+      name="twitter:description"
+      content="Store API collections, environments, QuickJS scripts, and RBAC in plain-text YAML inside one Git repository. Native installers for macOS, Windows, and Linux."
+    />
+    <meta name="twitter:image" content="https://rjeev.github.io/wireddeckapi-app/assets/screenshots/workbench.png" />
+
     <link rel="icon" type="image/png" href="./assets/icon.png" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "WiredDeckAPI",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Windows, Linux",
+        "softwareVersion": "0.1.0",
+        "license": "https://opensource.org/licenses/MIT",
+        "url": "https://rjeev.github.io/wireddeckapi-app/",
+        "downloadUrl": "https://github.com/rjeev/wireddeckapi-app/releases/latest",
+        "screenshot": "https://rjeev.github.io/wireddeckapi-app/assets/screenshots/workbench.png",
+        "description": "Offline-first, 100% Git-native API client and studio built with Tauri v2 and Rust for macOS, Windows, and Linux.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -529,6 +576,8 @@
                   <img
                     src="./assets/screenshots/workbench.png"
                     alt="Request Workbench with folder tree, POST request composer, and 201 Created JSON response"
+                    width="1440"
+                    height="900"
                     loading="lazy"
                   />
                   <span class="guide-shot-bar">
@@ -562,6 +611,8 @@
                   <img
                     src="./assets/screenshots/environments.png"
                     alt="Environments panel showing Staging variables with masked secret tokens"
+                    width="1440"
+                    height="900"
                     loading="lazy"
                   />
                   <span class="guide-shot-bar">
@@ -596,6 +647,8 @@
                   <img
                     src="./assets/screenshots/git-diff.png"
                     alt="Git Source Control panel showing staged changes, commit audit log, and side-by-side YAML diff"
+                    width="1440"
+                    height="900"
                     loading="lazy"
                   />
                   <span class="guide-shot-bar">
@@ -629,6 +682,8 @@
                   <img
                     src="./assets/screenshots/rbac.png"
                     alt="Users, Project Members and Git-Native RBAC screen showing Git provider identity and role bindings"
+                    width="1440"
+                    height="900"
                     loading="lazy"
                   />
                   <span class="guide-shot-bar">
@@ -662,6 +717,8 @@
                   <img
                     src="./assets/screenshots/runner.png"
                     alt="Collection Runner displaying 4 of 4 requests passed and 8 of 8 test assertions passing"
+                    width="1440"
+                    height="900"
                     loading="lazy"
                   />
                   <span class="guide-shot-bar">
@@ -695,6 +752,8 @@
                   <img
                     src="./assets/screenshots/import-export.png"
                     alt="Import and Export modal showing Postman Collection v2.1 export with secret redaction enabled"
+                    width="1440"
+                    height="900"
                     loading="lazy"
                   />
                   <span class="guide-shot-bar">
